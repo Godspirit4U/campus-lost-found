@@ -379,6 +379,24 @@ follow-up requests. Export screenshots of each response for the report appendix.
 
 ---
 
+## Sample data and image credits
+
+The seed script and the demo dataset use ten sample listings so the catalogue is
+never empty during a demonstration. Their photographs live in
+`public/uploads/demo/` and come from Wikimedia Commons, resized and re-encoded:
+
+`charger`, `bottle`, `calculator`, `idcard`, `earbuds`, `wallet`, `keys`,
+`backpack`, `spectacles`, `umbrella` — each file is named after the listing it
+belongs to. The originals are freely licensed or public domain; the individual
+file pages on commons.wikimedia.org carry the exact licence and author for each
+image.
+
+The demo student accounts (Priya Raman, Arjun Menon, Neha Iyer) exist so the
+catalogue shows more than one reporter. Their passwords were generated at random
+and never recorded, so nobody can sign in as them.
+
+---
+
 ## AI assistance disclosure
 
 The brief asks for AI assistance to be disclosed. Parts of this project were developed
