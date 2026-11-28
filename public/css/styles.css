@@ -199,6 +199,7 @@ small { font-size: .82rem; color: var(--text-2); }
   background: linear-gradient(140deg, var(--accent), #8b5cf6);
   color: #fff; font-size: .78rem; font-weight: 700; letter-spacing: .02em;
 }
+.brand-logo { border-radius: 9px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-text b { font-size: .96rem; font-weight: 700; white-space: nowrap; }
 .brand-text span { font-size: .68rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); }
@@ -839,6 +840,7 @@ svg.line-chart { width: 100%; height: 190px; }
 }
 .auth-visual .brand { color: #fff; position: relative; z-index: 1; }
 .auth-visual .brand-mark { background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .28); }
+.auth-visual .brand-logo { box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); }
 .auth-visual .brand-text span { color: rgba(255, 255, 255, .7); }
 .auth-quote { position: relative; z-index: 1; max-width: 34ch; }
 .auth-quote h2 { color: #fff; font-size: 1.9rem; line-height: 1.25; margin-bottom: 14px; }

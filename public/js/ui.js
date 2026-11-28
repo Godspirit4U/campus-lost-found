@@ -296,7 +296,7 @@ function sidebarGroups(active) {
 
 function brand() {
   return `<a class="brand" href="/index.html">
-      <img class="brand-logo" src="/img/logo.svg" alt="" width="34" height="34">
+      <img class="brand-logo" src="/img/logo-mark-128.png" alt="" width="34" height="34">
       <span class="brand-text"><b>Campus Lost &amp; Found</b><span>Sai University</span></span>
     </a>`;
 }

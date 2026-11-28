@@ -34,7 +34,7 @@ function layout({ heading, intro, body, footer }) {
           <tr><td style="background:#6b46c1;padding:22px 28px;">
             <table role="presentation" cellpadding="0" cellspacing="0"><tr>
               <td style="padding-right:12px;">
-                <img src="${siteUrl()}/img/logo.svg" width="38" height="38" alt=""
+                <img src="${siteUrl()}/img/logo-mark.png" width="38" height="38" alt=""
                      style="display:block;border-radius:10px;background:#ffffff;">
               </td>
               <td>

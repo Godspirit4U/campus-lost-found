@@ -1,5 +1,7 @@
 # Campus Lost and Found Portal
 
+![SaiU Lost and Found](public/img/logo-banner.png)
+
 A full-stack web application where students report lost items, list items they have
 found, search the campus catalogue, submit claims, and track recovery — with an
 administrator dashboard for moderation, claims and statistics.
