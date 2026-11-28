@@ -493,7 +493,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/items?type=found&category=electronics&building=central-library&sort=newest",
+              "raw": "{{baseUrl}}/api/items?type=found&category=electronics&building=ab2-room-202&sort=newest",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -512,7 +512,7 @@
                 },
                 {
                   "key": "building",
-                  "value": "central-library"
+                  "value": "ab2-room-202"
                 },
                 {
                   "key": "sort",
@@ -694,7 +694,7 @@
                 },
                 {
                   "key": "building",
-                  "value": "cafeteria",
+                  "value": "ab2-cafeteria",
                   "type": "text"
                 },
                 {
@@ -783,7 +783,7 @@
                 },
                 {
                   "key": "building",
-                  "value": "cafeteria",
+                  "value": "ab2-cafeteria",
                   "type": "text"
                 },
                 {
@@ -913,7 +913,7 @@
                 },
                 {
                   "key": "building",
-                  "value": "bus-bay",
+                  "value": "ab2-cafeteria",
                   "type": "text"
                 },
                 {

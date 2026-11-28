@@ -134,7 +134,7 @@ describe('Campus Lost and Found API', () => {
       .field('title', 'Black wired earphones')
       .field('category', 'electronics')
       .field('description', 'Black wired earphones with a red cable in a white pouch.')
-      .field('building', 'central-library')
+      .field('building', 'ab2-room-202')
       .field('dateOccurred', new Date(Date.now() - 3 * 864e5).toISOString())
       .expect(400);
     assert.match(res.body.message, /private identifying detail/i);
@@ -150,7 +150,7 @@ describe('Campus Lost and Found API', () => {
       .field('privateDetail', 'Scratch on the right earbud')
       .field('colour', 'black')
       .field('brand', 'boat')
-      .field('building', 'central-library')
+      .field('building', 'ab2-room-202')
       .field('locationDetail', 'Reading room table 7')
       .field('dateOccurred', new Date(Date.now() - 3 * 864e5).toISOString())
       .expect(201);
@@ -203,7 +203,7 @@ describe('Campus Lost and Found API', () => {
 
   test('18. filters narrow the result set', async () => {
     const res = await request(app)
-      .get('/api/items?type=found&category=electronics&building=central-library')
+      .get('/api/items?type=found&category=electronics&building=ab2-room-202')
       .expect(200);
     assert.ok(res.body.data.items.every((i) => i.type === 'found' && i.category === 'electronics'));
   });
@@ -339,7 +339,7 @@ describe('Campus Lost and Found API', () => {
       .field('category', 'electronics')
       .field('description', 'I lost my black wired earphones with a red cable, kept in a white pouch, in the library.')
       .field('colour', 'black')
-      .field('building', 'central-library')
+      .field('building', 'ab2-room-202')
       .field('dateOccurred', new Date(Date.now() - 2 * 864e5).toISOString())
       .expect(201);
 
@@ -359,7 +359,7 @@ describe('Campus Lost and Found API', () => {
       .field('description', 'Found black wired earphones with a red cable in a white pouch in the reading room.')
       .field('privateDetail', 'Scratch on the right earbud')
       .field('colour', 'black')
-      .field('building', 'central-library')
+      .field('building', 'ab2-room-202')
       .field('dateOccurred', new Date(Date.now() - 1 * 864e5).toISOString())
       .expect(201);
 

@@ -258,7 +258,7 @@ describe('Image storage', () => {
       .field('category', 'other')
       .field('description', 'A blue folding umbrella left by the door.')
       .field('privateDetail', 'Broken spoke on the left')
-      .field('building', 'cafeteria')
+      .field('building', 'ab2-cafeteria')
       .field('dateOccurred', new Date().toISOString().slice(0, 10))
       .attach('images', PNG, { filename: 'umbrella.png', contentType: 'image/png' })
       .expect(201);
@@ -280,7 +280,7 @@ describe('Image storage', () => {
       .field('title', 'Grey backpack')
       .field('category', 'bags-backpacks')
       .field('description', 'Grey backpack with a laptop sleeve.')
-      .field('building', 'central-library')
+      .field('building', 'ab2-room-202')
       .field('dateOccurred', new Date().toISOString().slice(0, 10))
       .attach('images', PNG, { filename: 'a.png', contentType: 'image/png' })
       .attach('images', PNG, { filename: 'b.png', contentType: 'image/png' })
@@ -299,7 +299,7 @@ describe('Image storage', () => {
       .field('title', 'Four images')
       .field('category', 'other')
       .field('description', 'This one should be refused.')
-      .field('building', 'cafeteria')
+      .field('building', 'ab2-cafeteria')
       .field('dateOccurred', new Date().toISOString().slice(0, 10))
       .attach('images', PNG, { filename: 'a.png', contentType: 'image/png' })
       .attach('images', PNG, { filename: 'b.png', contentType: 'image/png' })
@@ -316,7 +316,7 @@ describe('Image storage', () => {
       .field('title', 'Not an image')
       .field('category', 'other')
       .field('description', 'Attempting to upload a text file.')
-      .field('building', 'cafeteria')
+      .field('building', 'ab2-cafeteria')
       .field('dateOccurred', new Date().toISOString().slice(0, 10))
       .attach('images', Buffer.from('hello'), { filename: 'notes.txt', contentType: 'text/plain' });
 
@@ -378,7 +378,7 @@ describe('Claim evidence privacy', () => {
       .field('category', 'wallets-purses')
       .field('description', 'A black leather wallet found near the bus bay.')
       .field('privateDetail', 'A metro card inside')
-      .field('building', 'bus-bay')
+      .field('building', 'ab2-cafeteria')
       .field('dateOccurred', new Date().toISOString().slice(0, 10))
       .expect(201);
 
@@ -446,7 +446,7 @@ describe('Listing management and notifications', () => {
       .field('title', 'Silver watch')
       .field('category', 'jewellery-accessories')
       .field('description', 'A silver watch lost near the sports complex.')
-      .field('building', 'sports-complex')
+      .field('building', 'ab1-backside')
       .field('dateOccurred', new Date().toISOString().slice(0, 10))
       .expect(201);
     created.items.push(lost.body.data.item.id);
@@ -484,7 +484,7 @@ describe('Listing management and notifications', () => {
       .field('category', 'water-bottles')
       .field('description', 'A green steel bottle left in the computing lab.')
       .field('privateDetail', 'A dent near the base')
-      .field('building', 'computing-lab')
+      .field('building', 'computer-lab')
       .field('dateOccurred', new Date().toISOString().slice(0, 10))
       .expect(201);
 
@@ -502,7 +502,7 @@ describe('Listing management and notifications', () => {
       .field('category', 'books-stationery')
       .field('description', 'A spiral notebook left in the library.')
       .field('privateDetail', 'Name written on the first page')
-      .field('building', 'central-library')
+      .field('building', 'ab2-room-202')
       .field('dateOccurred', new Date().toISOString().slice(0, 10))
       .expect(201);
 
@@ -563,7 +563,7 @@ describe('Desk tools', () => {
     // Force an impossible row: returned before it was created.
     const item = await Item.create({
       reporterId: studentId, type: 'found', title: 'Time travel mug', category: 'other',
-      description: 'A row with inconsistent timestamps.', building: 'cafeteria',
+      description: 'A row with inconsistent timestamps.', building: 'ab2-cafeteria',
       dateOccurred: '2026-01-01', status: 'returned',
       createdAt: new Date(), updatedAt: new Date(),
       returnedAt: new Date(Date.now() - 10 * 86400000),
@@ -630,7 +630,7 @@ describe('Permanent account deletion', () => {
       .field('category', 'books-stationery')
       .field('description', 'An orange notebook left in the computing lab.')
       .field('privateDetail', 'Name inside the cover')
-      .field('building', 'computing-lab')
+      .field('building', 'computer-lab')
       .field('dateOccurred', new Date().toISOString().slice(0, 10))
       .attach('images', PNG, { filename: 'book.png', contentType: 'image/png' })
       .expect(201);

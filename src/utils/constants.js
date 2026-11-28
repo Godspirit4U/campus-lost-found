@@ -5,13 +5,12 @@
  * here and the frontend builds every dropdown from that response, so nothing
  * else needs editing.
  *
- * LOCATIONS_VERIFIED is false because the building names below are placeholders
- * written during development. Replace BUILDINGS with the official campus list
- * and flip the flag once the university confirms them. Until then the report
- * form shows a note that the list is provisional.
+ * LOCATIONS_VERIFIED is true: the list below is the campus as the university
+ * describes it. While it is false the report form shows a note that the list is
+ * provisional, so flipping the flag is all that is needed if it changes again.
  */
 
-const LOCATIONS_VERIFIED = false;
+const LOCATIONS_VERIFIED = true;
 
 // Category slugs are stored on existing items, so slugs are treated as stable
 // identifiers. Names and order can change freely; adding a slug is safe.
@@ -31,22 +30,22 @@ const CATEGORIES = [
   { slug: 'other', name: 'Other', icon: 'box' },
 ];
 
-// PROVISIONAL. These are development placeholders, not official Sai University
-// buildings. Replace this array with the verified list.
+// The campus has two academic blocks, one computer lab, and a cafeteria inside AB2.
+// Each room is its own entry because that is how students describe where they lost
+// something: "AB2 room 207", not "Academic Block 2". Anything not listed here can
+// still be typed into the free-text spot field on the report form.
 const BUILDINGS = [
-  { slug: 'central-library', name: 'Central Library', zone: 'academic', verified: LOCATIONS_VERIFIED },
-  { slug: 'main-auditorium', name: 'Main Auditorium', zone: 'academic', verified: LOCATIONS_VERIFIED },
-  { slug: 'academic-block-a', name: 'Academic Block A', zone: 'academic', verified: LOCATIONS_VERIFIED },
-  { slug: 'academic-block-b', name: 'Academic Block B', zone: 'academic', verified: LOCATIONS_VERIFIED },
-  { slug: 'computing-lab', name: 'Computing Lab', zone: 'academic', verified: LOCATIONS_VERIFIED },
-  { slug: 'cafeteria', name: 'Cafeteria', zone: 'social', verified: LOCATIONS_VERIFIED },
-  { slug: 'student-centre', name: 'Student Centre', zone: 'social', verified: LOCATIONS_VERIFIED },
-  { slug: 'sports-complex', name: 'Sports Complex', zone: 'sports', verified: LOCATIONS_VERIFIED },
-  { slug: 'boys-hostel', name: 'Boys Hostel', zone: 'residential', verified: LOCATIONS_VERIFIED },
-  { slug: 'girls-hostel', name: 'Girls Hostel', zone: 'residential', verified: LOCATIONS_VERIFIED },
-  { slug: 'parking-area', name: 'Parking Area', zone: 'outdoor', verified: LOCATIONS_VERIFIED },
-  { slug: 'bus-bay', name: 'Bus Bay', zone: 'outdoor', verified: LOCATIONS_VERIFIED },
-  { slug: 'admin-block', name: 'Administration Block', zone: 'academic', verified: LOCATIONS_VERIFIED },
+  { slug: 'ab1-room-101', name: 'AB1 – Room 101', zone: 'academic', verified: LOCATIONS_VERIFIED },
+  { slug: 'ab1-room-102', name: 'AB1 – Room 102', zone: 'academic', verified: LOCATIONS_VERIFIED },
+  { slug: 'ab1-room-103', name: 'AB1 – Room 103', zone: 'academic', verified: LOCATIONS_VERIFIED },
+  { slug: 'ab1-room-104', name: 'AB1 – Room 104', zone: 'academic', verified: LOCATIONS_VERIFIED },
+  { slug: 'ab1-backside', name: 'AB1 – Backside', zone: 'outdoor', verified: LOCATIONS_VERIFIED },
+  { slug: 'ab2-room-101', name: 'AB2 – Room 101', zone: 'academic', verified: LOCATIONS_VERIFIED },
+  { slug: 'ab2-room-202', name: 'AB2 – Room 202', zone: 'academic', verified: LOCATIONS_VERIFIED },
+  { slug: 'ab2-room-203', name: 'AB2 – Room 203', zone: 'academic', verified: LOCATIONS_VERIFIED },
+  { slug: 'ab2-room-207', name: 'AB2 – Room 207', zone: 'academic', verified: LOCATIONS_VERIFIED },
+  { slug: 'ab2-cafeteria', name: 'AB2 – Cafeteria', zone: 'social', verified: LOCATIONS_VERIFIED },
+  { slug: 'computer-lab', name: 'Computer Lab', zone: 'academic', verified: LOCATIONS_VERIFIED },
 ];
 
 const CATEGORY_SLUGS = CATEGORIES.map((c) => c.slug);
