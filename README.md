@@ -372,8 +372,10 @@ follow-up requests. Export screenshots of each response for the report appendix.
   session to revoke; a token blocklist would be the next step.
 - **Weekly trend** buckets are computed in JavaScript from the last 56 days of reports,
   which is fine at campus scale and keeps the query portable.
-- Not implemented, by design: real-time chat, email/SMS delivery, AI image matching,
-  password reset by email, a mobile app. The report explains why each was excluded.
+- Not implemented, by design: real-time chat, email or SMS notifications for ordinary
+  events, AI image matching, a native mobile app. The report explains why each was excluded.
+- Implemented since this README was first written: **password reset by email** (six-digit
+  code, hashed at rest, 10-minute expiry, five attempts, 60-second resend).
 
 ---
 
