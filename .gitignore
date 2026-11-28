@@ -2,6 +2,9 @@ node_modules/
 .env
 public/uploads/*
 !public/uploads/.gitkeep
+# Demo listing photographs are part of the sample dataset, so they ship with the repo.
+!public/uploads/demo/
+!public/uploads/demo/*.jpg
 *.log
 coverage/
 .DS_Store
