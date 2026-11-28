@@ -474,7 +474,7 @@ async function initBell() {
            href="${escapeHtml(n.link || '/dashboard.html?tab=notifications')}">
           <strong>${escapeHtml(n.title)}</strong>
           <span>${escapeHtml(n.message || '')}</span>
-        </a>`).join('') : '<div class="bell-item"><span>Nothing new right now.</span></div>'}
+        </a>`).join('') : '<div class="bell-item"><span>No notifications.</span></div>'}
       <div class="bell-head"><a href="/dashboard.html?tab=notifications">See all</a></div>`;
     document.body.appendChild(panel);
 

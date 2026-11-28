@@ -25,8 +25,8 @@ async function renderListings() {
   const { items } = await api.myItems();
   if (!items.length) {
     panel.innerHTML = emptyState('You have not posted anything',
-      'Anything you report will appear here with its status, views and any claims on it.',
-      { href: '/report.html', label: 'Post a report' });
+      'Reports you post appear here with their status, views and claims.',
+      { href: '/report.html', label: 'Report an item' });
     return;
   }
 
@@ -61,7 +61,7 @@ async function renderListings() {
     btn.onclick = async () => {
       const yes = await confirmDialog({
         title: 'Remove this listing?',
-        body: 'It disappears from the catalogue straight away. You can post it again later.',
+        body: 'It is removed from the catalogue immediately. You can post it again later.',
         confirmLabel: 'Remove',
         danger: true,
       });
@@ -80,7 +80,7 @@ async function renderClaims() {
   const { claims } = await api.myClaims();
   if (!claims.length) {
     panel.innerHTML = emptyState('No claims yet',
-      'When you claim a found item, it appears here with the desk decision and your pickup code.',
+      'Claims you submit appear here with the desk decision and your pickup code.',
       { href: '/browse.html', label: 'Find your item' });
     return;
   }
@@ -109,7 +109,7 @@ async function renderClaims() {
     btn.onclick = async () => {
       const yes = await confirmDialog({
         title: 'Cancel this claim?',
-        body: 'The desk will no longer review it. You can submit a new claim later if the item is still available.',
+        body: 'The desk will not review it. You can submit a new claim if the item is still available.',
         confirmLabel: 'Cancel claim',
         danger: true,
       });

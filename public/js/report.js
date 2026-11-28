@@ -21,8 +21,8 @@ function syncType() {
   detail.required = type === 'found';
   $('#private-req').textContent = type === 'found' ? '*' : '';
   $('#private-hint').textContent = type === 'found'
-    ? 'Required for found items. This is what a claimant must describe to prove the item is theirs. Only you and the desk see it.'
-    : 'Only you and the desk see this. It helps verify a claim if someone makes one.';
+    ? 'Required for found items. A claimant has to describe this to prove the item is theirs. Only you and the desk see it.'
+    : 'Only you and the desk see this. It is used to check a claim.';
 }
 
 function renderExisting() {
@@ -99,7 +99,7 @@ async function submit(event) {
   if (isEdit()) data.append('keepImages', JSON.stringify(toStorageKeys(keptImages)));
 
   button.disabled = true;
-  button.innerHTML = `<span class="spinner"></span> ${isEdit() ? 'Saving' : 'Publishing'}`;
+  button.innerHTML = `<span class="spinner"></span> ${isEdit() ? 'Saving' : 'Posting'}`;
 
   try {
     if (isEdit()) {
@@ -108,7 +108,7 @@ async function submit(event) {
       window.location.href = `/item.html?id=${editId}`;
     } else {
       const { item } = await api.createItem(data);
-      toast('Published. It is live now.', 'ok');
+      toast('Report published.', 'ok');
       window.location.href = `/item.html?id=${item.id}`;
     }
   } catch (err) {
@@ -116,7 +116,7 @@ async function submit(event) {
     showErrors(errors.length ? errors : [{ field: 'form', message: err.message }]);
     toast(err.message, 'bad');
     button.disabled = false;
-    button.textContent = isEdit() ? 'Save changes' : 'Publish report';
+    button.textContent = isEdit() ? 'Save changes' : 'Post report';
   }
 }
 
@@ -124,7 +124,7 @@ async function prefill() {
   const { item } = await api.getItem(editId);
 
   $('#page-title').textContent = 'Edit listing';
-  $('#page-subtitle').textContent = 'Changes go live as soon as you save.';
+  $('#page-subtitle').textContent = 'Changes are published when you save.';
   $('#submit-btn').textContent = 'Save changes';
   $('#cancel-link').href = `/item.html?id=${editId}`;
   document.title = `Edit ${item.title} | Campus Lost and Found`;
@@ -169,7 +169,7 @@ async function init() {
     const { verified } = await api.buildings();
     if (!verified) {
       $('#building').insertAdjacentHTML('afterend',
-        '<div class="hint" style="margin-top:6px">This building list is provisional while campus locations are being confirmed.</div>');
+        '<div class="hint" style="margin-top:6px">This building list is provisional until campus locations are confirmed.</div>');
     }
   } catch { /* cosmetic */ }
 

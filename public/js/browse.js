@@ -42,8 +42,8 @@ async function load() {
     results.innerHTML = items.length
       ? items.map((item) => itemCard(item, ref)).join('')
       : `<div style="grid-column:1/-1">${emptyState(
-        'Nothing matches those filters',
-        'Try a wider date range, or clear the keyword and search again.',
+        'No items match these filters',
+        'Try a wider date range, or clear the keyword.',
         { href: '/browse.html', label: 'Clear filters' },
       )}</div>`;
 

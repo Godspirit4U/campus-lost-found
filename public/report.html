@@ -21,7 +21,7 @@
         <section class="page-head">
           <div class="container container--narrow">
             <h1 id="page-title">Report an item</h1>
-            <p id="page-subtitle">Your report goes live immediately. The desk can take it down if it breaks the rules.</p>
+            <p id="page-subtitle">Your report is published immediately. The desk can remove it if it breaks the rules.</p>
           </div>
         </section>
 
@@ -30,22 +30,22 @@
             <form class="card" id="report-form" novalidate>
               <fieldset class="form-section">
                 <legend>What are you reporting?</legend>
-                <p class="section-note">Pick one. This decides how the listing is shown and who gets matched against it.</p>
+                <p class="section-note">This decides how the listing is labelled and which reports it is matched against.</p>
                 <div class="choice-row">
                   <label class="choice" id="card-lost">
                     <input type="radio" name="type" value="lost" checked>
-                    <span>I lost something<small>Something of mine has gone missing</small></span>
+                    <span>I lost something<small>Report an item that belongs to you</small></span>
                   </label>
                   <label class="choice" id="card-found">
                     <input type="radio" name="type" value="found">
-                    <span>I found something<small>I picked up an item that is not mine</small></span>
+                    <span>I found something<small>Report an item you picked up</small></span>
                   </label>
                 </div>
               </fieldset>
 
               <fieldset class="form-section">
-                <legend>Item basics</legend>
-                <p class="section-note">Enough detail for someone to recognise it as theirs.</p>
+                <legend>Item details</legend>
+                <p class="section-note">Enough for the owner to recognise it.</p>
                 <div class="form-grid">
                   <div class="field full">
                     <label for="title">Item name <span class="req">*</span></label>
@@ -73,7 +73,7 @@
 
               <fieldset class="form-section">
                 <legend>Where it happened</legend>
-                <p class="section-note">The building is used for filters and for matching against other reports.</p>
+                <p class="section-note">Used for filters and for matching with other reports.</p>
                 <div class="form-grid">
                   <div class="field">
                     <label for="building">Campus building <span class="req">*</span></label>
@@ -88,14 +88,14 @@
                     <label for="description">Description <span class="req">*</span></label>
                     <textarea id="description" name="description" required minlength="10" maxlength="2000"
                       placeholder="Colour, size, what it was kept in, anything that helps someone recognise it."></textarea>
-                    <div class="hint">At least 10 characters. Be specific, but leave the identifying detail below.</div>
+                    <div class="hint">At least 10 characters. Keep the identifying detail out of this field.</div>
                   </div>
                 </div>
               </fieldset>
 
               <fieldset class="form-section">
                 <legend>Proof of ownership</legend>
-                <p class="section-note">Only you and the lost and found desk see this. A claimant must describe it to collect the item.</p>
+                <p class="section-note">Only you and the desk see this. A claimant has to describe it to collect the item.</p>
                 <div class="field">
                   <label for="privateDetail">Private identifying detail <span class="req" id="private-req"></span></label>
                   <input id="privateDetail" name="privateDetail" type="text" maxlength="500"
@@ -108,15 +108,15 @@
 
               <fieldset class="form-section">
                 <legend>Photos</legend>
-                <p class="section-note">Up to three images. They help far more than a long description.</p>
+                <p class="section-note">Up to three images.</p>
                 <div id="existing-images" class="hidden" style="margin-bottom:14px">
                   <div class="hint" style="margin-bottom:8px">Current photos. Untick one to remove it when you save.</div>
                   <div class="thumbs" id="existing-thumbs"></div>
                 </div>
                 <label class="upload-zone" for="images" id="upload-zone">
                   <span id="upload-icon"></span>
-                  <p><strong>Click to add photos</strong></p>
-                  <span>JPEG, PNG or WebP. Up to 5 MB each, three files maximum.</span>
+                  <p><strong>Add photos</strong></p>
+                  <span>JPEG, PNG or WebP, up to 5 MB each. Three files maximum.</span>
                   <input id="images" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple>
                 </label>
                 <div class="thumbs" id="new-thumbs"></div>
@@ -124,7 +124,7 @@
 
               <div id="form-errors"></div>
               <div class="row" style="margin-top:4px">
-                <button class="btn btn-primary btn-lg" type="submit" id="submit-btn">Publish report</button>
+                <button class="btn btn-primary btn-lg" type="submit" id="submit-btn">Post report</button>
                 <a class="btn btn-ghost btn-lg" href="/dashboard.html" id="cancel-link">Cancel</a>
               </div>
             </form>

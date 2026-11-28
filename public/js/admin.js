@@ -12,7 +12,7 @@ let ref;
 const note = (message) => `<p class="muted" style="font-size:.86rem;margin:0">${escapeHtml(message)}</p>`;
 
 function stackedBars(rows) {
-  if (!rows.length) return note('No listings yet, so there is nothing to break down.');
+  if (!rows.length) return note('No listings yet, so there is nothing to show.');
   const max = Math.max(1, ...rows.map((r) => r.lost + r.found));
   return `
     <div class="legend">
@@ -155,7 +155,7 @@ async function renderOverview() {
 
     <div class="chart-grid" style="margin-top:20px">
       <div class="chart-card"><h3>By category</h3>${stackedBars(charts.byCategory.slice(0, 8))}</div>
-      <div class="chart-card"><h3>Where items turn up</h3>${singleBars(charts.byBuilding.slice(0, 8))}</div>
+      <div class="chart-card"><h3>Items by building</h3>${singleBars(charts.byBuilding.slice(0, 8))}</div>
       <div class="chart-card"><h3>Reports, last eight weeks</h3>${lineChart(charts.weeklyTrend)}</div>
       <div class="chart-card"><h3>Claim outcomes</h3>${donut(charts.claimOutcomes)}</div>
     </div>
@@ -177,7 +177,7 @@ async function renderClaims() {
   if (!claims.length) {
     panel.innerHTML = emptyState(
       'No claims waiting',
-      'When a student claims a found item it appears here with the identifying detail they gave. Approve or reject it, then record the handover with their pickup code.',
+      'Claims appear here with the identifying detail the student gave. Approve or reject, then record the handover with the pickup code.',
       { href: '/admin.html?tab=listings', label: 'See all listings' },
     );
     return;
@@ -224,7 +224,7 @@ async function renderClaims() {
     </div>
     <div class="table-wrap"><div class="table-scroll">
       <table>
-        <thead><tr><th>Listing</th><th>Claimant</th><th>Claim and identifying detail</th><th>Status</th><th>Filed</th><th></th></tr></thead>
+        <thead><tr><th>Listing</th><th>Claimant</th><th>Claim and detail</th><th>Status</th><th>Filed</th><th></th></tr></thead>
         <tbody>${[...pending, ...rest].map(row).join('')}</tbody>
       </table>
     </div></div>`;
@@ -233,7 +233,7 @@ async function renderClaims() {
     btn.onclick = async () => {
       const ok = await confirmDialog({
         title: 'Approve this claim?',
-        body: 'The item is reserved for this claimant and a pickup code is generated. Make sure their detail matches what the finder recorded.',
+        body: 'The item is reserved for this claimant and a pickup code is generated. Check that their detail matches what the finder recorded.',
         confirmLabel: 'Approve claim',
       });
       if (!ok) return;
@@ -323,7 +323,7 @@ async function renderListings() {
     panel.innerHTML = toolbar + emptyState(
       'Nothing here yet',
       listingFilter === 'all'
-        ? 'No items have been reported. Listings appear the moment a student posts one.'
+        ? 'No items have been reported yet.'
         : 'No listings with this status.',
       { href: '/browse.html', label: 'Open the public catalogue' },
     );
@@ -452,7 +452,7 @@ async function renderPeople() {
       const ok = await confirmDialog({
         title: role === 'admin' ? 'Give this account desk access?' : 'Remove desk access?',
         body: role === 'admin'
-          ? 'They will be able to approve claims, change listings and see every statistic.'
+          ? 'They will be able to approve claims, change listings and see all statistics.'
           : 'They keep their own account and listings, but lose the desk console.',
         confirmLabel: role === 'admin' ? 'Make admin' : 'Make student',
       });

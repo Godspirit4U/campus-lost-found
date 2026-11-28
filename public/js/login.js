@@ -5,9 +5,9 @@ const form = $('#login-form');
 
 function paint() {
   const points = [
-    'Post lost and found items in under a minute',
-    'Every claim verified by the lost and found desk',
-    'Track your reports and pickups in one place',
+    'Post a lost or found item in a minute',
+    'Every claim checked by the desk',
+    'Track your reports and pickups',
   ];
   $('#auth-points').innerHTML = points
     .map((p) => `<div>${ICONS.check}<span>${p}</span></div>`).join('');

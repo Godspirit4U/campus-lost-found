@@ -46,8 +46,8 @@ async function loadRecent(ref) {
       ? items.map((item) => itemCard(item, ref)).join('')
       : `<div style="grid-column:1/-1">${emptyState(
         'Nothing listed yet',
-        'The catalogue is empty. The first report posted will appear here straight away.',
-        { href: '/report.html', label: 'Post the first report' },
+        'The catalogue is empty. New reports appear here.',
+        { href: '/report.html', label: 'Post a report' },
       )}</div>`;
   } catch (err) {
     host.innerHTML = `<div style="grid-column:1/-1">${emptyState('Could not load listings', err.message)}</div>`;

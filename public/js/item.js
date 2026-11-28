@@ -19,12 +19,12 @@ function claimForm() {
       <div class="field">
         <label for="claim-message">Why is this yours? <span class="req">*</span></label>
         <textarea id="claim-message" name="message" required minlength="10"
-          placeholder="Where and when you lost it, and what ties it to you."></textarea>
+          placeholder="Where and when you lost it, and what identifies it as yours."></textarea>
       </div>
       <div class="field">
         <label for="claim-answer">Identifying detail <span class="req">*</span></label>
         <input id="claim-answer" name="verificationAnswer" type="text" required
-          placeholder="A scratch, an engraving, what is inside the pocket">
+          placeholder="A scratch, an engraving, or what is inside">
         <div class="hint">This is compared with what the finder recorded.</div>
       </div>
       <div class="field">
@@ -73,7 +73,7 @@ function render() {
           <h3 style="font-size:1rem">Description</h3>
           <p style="white-space:pre-line">${escapeHtml(item.description)}</p>
           ${item.privateDetail ? `<div class="notice notice-info" style="margin-top:14px">
-            <strong>Your private detail.</strong> Only you and the desk see this:
+            <strong>Private detail.</strong> Only you and the desk see this:
             ${escapeHtml(item.privateDetail)}</div>` : ''}
         </div>
       </div>
