@@ -124,7 +124,7 @@
             "description": "The first account created becomes the administrator.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Desk Admin\",\n  \"email\": \"desk.admin@saiuniversity.edu\",\n  \"studentId\": \"ADMIN002\",\n  \"password\": \"Admin@12345\",\n  \"phone\": \"+91 90000 00010\"\n}",
+              "raw": "{\n  \"name\": \"Desk Admin\",\n  \"email\": \"desk.admin@saiuniversity.edu\",\n  \"studentId\": \"9000001\",\n  \"password\": \"Admin@12345\",\n  \"phone\": \"+91 90000 00010\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -170,7 +170,7 @@
             "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Test Student\",\n  \"email\": \"test.student@saiuniversity.edu\",\n  \"studentId\": \"SAI2023100\",\n  \"password\": \"Student@123\"\n}",
+              "raw": "{\n  \"name\": \"Test Student\",\n  \"email\": \"test.student@saiuniversity.edu\",\n  \"studentId\": \"2023100\",\n  \"password\": \"Student@123\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
