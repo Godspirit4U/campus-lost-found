@@ -100,7 +100,7 @@ async function seed({ close = true, sync = true } = {}) {
       privateDetail: 'Sticker of a mountain on the side',
       colour: 'navy blue', brand: 'milton',
       building: 'computer-lab', locationDetail: 'Workstation row 3',
-      dateOccurred: dateOnly(1), status: 'active', viewCount: 12,
+      dateOccurred: dateOnly(1), status: 'active', viewCount: 12, images: ['/uploads/demo/bottle.jpg'],
     },
     {
       reporterId: student.id, type: 'lost', title: 'Casio scientific calculator',
@@ -109,7 +109,7 @@ async function seed({ close = true, sync = true } = {}) {
       privateDetail: 'Roll number written on the battery cover',
       colour: 'grey', brand: 'casio',
       building: 'ab2-room-203', locationDetail: 'Room 203',
-      dateOccurred: dateOnly(8), status: 'active', viewCount: 19,
+      dateOccurred: dateOnly(8), status: 'active', viewCount: 19, images: ['/uploads/demo/calculator.jpg'],
     },
     {
       reporterId: priya.id, type: 'found', title: 'Set of keys with a green tag',
@@ -117,7 +117,7 @@ async function seed({ close = true, sync = true } = {}) {
       description: 'Three keys on a steel ring with a small green plastic tag. Found near the back of AB1 entrance.',
       privateDetail: 'The green tag has the letter H written on it', colour: 'green',
       building: 'ab1-backside', locationDetail: 'Behind the block',
-      dateOccurred: dateOnly(4), status: 'active', viewCount: 27,
+      dateOccurred: dateOnly(4), status: 'active', viewCount: 27, images: ['/uploads/demo/keys.jpg'],
     },
     {
       reporterId: student.id, type: 'found', title: 'Black umbrella',
@@ -134,7 +134,7 @@ async function seed({ close = true, sync = true } = {}) {
       privateDetail: 'A Chennai Metro card in the front pocket',
       colour: 'navy blue', brand: 'wildcraft',
       building: 'ab2-room-101', locationDetail: 'Row F',
-      dateOccurred: dateOnly(11), status: 'active', viewCount: 54,
+      dateOccurred: dateOnly(11), status: 'active', viewCount: 54, images: ['/uploads/demo/backpack.jpg'],
     },
     {
       reporterId: student.id, type: 'lost', title: 'Silver bracelet',
@@ -150,7 +150,7 @@ async function seed({ close = true, sync = true } = {}) {
       description: 'Black framed spectacles in a soft brown case, found on a chair in the AB1 Room 104.',
       privateDetail: 'Left lens has a small crack', colour: 'black',
       building: 'ab1-room-104', locationDetail: 'Common room',
-      dateOccurred: dateOnly(7), status: 'active', viewCount: 21,
+      dateOccurred: dateOnly(7), status: 'active', viewCount: 21, images: ['/uploads/demo/spectacles.jpg'],
     },
     {
       reporterId: student.id, type: 'found', title: 'Grey hoodie',
