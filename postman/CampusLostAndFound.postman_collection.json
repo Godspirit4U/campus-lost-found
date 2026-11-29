@@ -138,9 +138,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"account exists (201 on first run, 409 after)\", function () { pm.expect([201, 409]).to.include(pm.response.code); });",
                   "const j = pm.response.json();",
-                  "pm.collectionVariables.set(\"adminToken\", j.data.token);"
+                  "if (j.data && j.data.token) pm.collectionVariables.set(\"adminToken\", j.data.token);"
                 ]
               }
             }
@@ -184,9 +184,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"account exists (201 on first run, 409 after)\", function () { pm.expect([201, 409]).to.include(pm.response.code); });",
                   "const j = pm.response.json();",
-                  "pm.collectionVariables.set(\"token\", j.data.token);",
+                  "if (j.data && j.data.token) pm.collectionVariables.set(\"adminToken\", j.data.token);",
                   "pm.collectionVariables.set(\"userId\", j.data.user.id);"
                 ]
               }
