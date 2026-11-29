@@ -217,7 +217,7 @@
             "description": "Invalid input: the email is already taken.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Copy Cat\",\n  \"email\": \"test.student@saiuniversity.edu\",\n  \"studentId\": \"SAI2023999\",\n  \"password\": \"Student@123\"\n}",
+              "raw": "{\n  \"name\": \"Copy Cat\",\n  \"email\": \"test.student@saiuniversity.edu\",\n  \"studentId\": \"2023999\",\n  \"password\": \"Student@123\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -729,7 +729,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "Bearer {{token}}"
+                "value": "Bearer {{adminToken}}"
               }
             ],
             "url": {
@@ -748,12 +748,12 @@
               "formdata": [
                 {
                   "key": "type",
-                  "value": "lost",
+                  "value": "found",
                   "type": "text"
                 },
                 {
                   "key": "title",
-                  "value": "Blue denim jacket",
+                  "value": "Blue denim jacket found in the cafeteria",
                   "type": "text"
                 },
                 {
@@ -947,7 +947,7 @@
               },
               {
                 "key": "Authorization",
-                "value": "Bearer {{token}}"
+                "value": "Bearer {{adminToken}}"
               }
             ],
             "url": {
@@ -985,7 +985,7 @@
           ]
         },
         {
-          "name": "Update another user's item (admin override)",
+          "name": "Update the item again (admin)",
           "request": {
             "method": "PATCH",
             "header": [
@@ -1137,7 +1137,7 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "Bearer {{token}}"
+                "value": "Bearer {{adminToken}}"
               }
             ],
             "url": {

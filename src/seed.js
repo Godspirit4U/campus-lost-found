@@ -48,6 +48,14 @@ async function seed({ close = true, sync = true } = {}) {
     role: 'user',
     phone: '+91 90000 00002',
   });
+  const desk = await User.create({
+    name: 'Desk Admin',
+    email: 'desk.admin@saiuniversity.edu',
+    studentId: '9000001',
+    passwordHash: await bcrypt.hash(adminPassword, 10),
+    role: 'admin',
+    phone: '+91 90000 00010',
+  });
   const priya = await User.create({
     name: 'Priya Raman',
     email: 'priya@saiuniversity.edu',

@@ -411,7 +411,7 @@ describe('Campus Lost and Found API', () => {
     const result = await seed({ close: false, sync: false });
 
     assert.equal(result.items, 16, 'sixteen sample items are seeded');
-    assert.equal(result.users, 3);
+    assert.equal(result.users, 4, 'two students, a desk admin and an owner');
     assert.ok(result.matches >= 1, 'the deliberate lost/found pair must be matched');
 
     const { Match } = require('../src/models');
